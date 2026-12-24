@@ -3,7 +3,7 @@ name: Release Please
 on:
   push:
     branches: [main]
-  workflow_dispatch: # Allow triggering from auto-merge workflow
+  workflow_dispatch: # Allow starting it by hand
 
 permissions:
   contents: write
