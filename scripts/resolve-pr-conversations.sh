@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-# Resolve PR conversations to unblock auto-merge
+# Resolve PR conversations before a merge
 # This script checks for and resolves Copilot review conversations
 
 PR_NUMBER=$1
@@ -41,7 +41,7 @@ query {
 if [ -z "$UNRESOLVED" ]; then
     echo "✅ No unresolved conversations found!"
     echo ""
-    echo "Auto-merge should proceed automatically once all CI checks pass."
+    echo "Merge by hand after a review and green checks."
     exit 0
 fi
 
@@ -110,7 +110,7 @@ case $CHOICE in
 
         echo "✅ All conversations resolved!"
         echo ""
-        echo "Auto-merge will proceed automatically once CI checks pass."
+        echo "Merge by hand after a review and green checks."
         ;;
     2)
         echo ""
@@ -120,7 +120,7 @@ case $CHOICE in
     3)
         echo ""
         echo "Exiting. Conversations remain unresolved."
-        echo "Auto-merge will remain blocked until conversations are resolved."
+        echo "Resolve the conversations before the merge."
         exit 1
         ;;
     *)

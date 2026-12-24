@@ -44,10 +44,11 @@ This script will:
 - If the suggestion doesn't apply, resolve the conversation
 - Use option 1 in the script to resolve all at once
 
-### 5. Verify Auto-merge
+### 5. Merge by hand
 
-Once all checks pass and conversations are resolved:
+After a review's approval and green checks on the same commit:
 ```bash
+gh pr merge <pr-number> --squash --match-head-commit <reviewed sha>
 gh pr view <pr-number> --json state,mergedAt
 ```
 
@@ -63,8 +64,8 @@ gh pr view <number>
 # Resolve conversations
 ./scripts/resolve-pr-conversations.sh <number>
 
-# Monitor until merged
-watch -n 30 'gh pr view <number> --json state,mergedAt'
+# See whether it is merged
+gh pr view <number> --json state,mergedAt
 ```
 
 ## Troubleshooting
@@ -72,7 +73,7 @@ watch -n 30 'gh pr view <number> --json state,mergedAt'
 ### PR Not Merging
 1. Check all CI checks passed: `gh pr checks <number>`
 2. Check for unresolved conversations: `./scripts/resolve-pr-conversations.sh <number>`
-3. Check branch protection: ensure auto-merge is enabled
+3. It is merged by hand, after a review
 
 ### Copilot Not Reviewing
 - PRs with < 10 lines changed may not trigger review
